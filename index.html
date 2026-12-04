@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Atlas — 株・FX・仮想通貨のトレード手法とPBR・指標の見方ガイド</title>
+  <meta name="description" content="株式・FX・仮想通貨のトレード手法、PBR・PER・ROEなどのファンダメンタルズ指標の正しい見方とバリュートラップ回避法、テクニカル分析、資金管理を図解と計算シミュレーターで体系的にまとめた学習リファレンス。" />
+  <meta property="og:title" content="Trade Atlas — 株・FX・仮想通貨のトレード手法＆PBR完全ガイド" />
+  <meta property="og:description" content="株・FX・仮想通貨の戦略、PBR=PER×ROEの構造理解、チャート図解、PBR診断＆ポジションサイズ計算機、15問クイズを1つに凝縮。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pg-darksan.github.io/trade-guide/assets/hero-editorial.jpg" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Reading Progress -->
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Trade Atlas トップへ">
+        <img src="./assets/favicon.svg" alt="" class="brand-mark" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-title">Trade Atlas</span>
+          <span class="brand-sub">株・FX・仮想通貨 実践リファレンス</span>
+        </span>
+      </a>
+
+      <nav class="top-nav" aria-label="メインナビゲーション">
+        <a href="#overview">3大市場</a>
+        <a href="#pbr-guide">PBR解説</a>
+        <a href="#stocks">株</a>
+        <a href="#fx">FX</a>
+        <a href="#crypto">仮想通貨</a>
+        <a href="#technical">テクニカル</a>
+        <a href="#risk">資金管理</a>
+        <a href="#lab">計算ツール</a>
+        <a href="#quiz">クイズ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="search-open-btn" aria-label="サイト内検索を開く">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="btn-text-label">検索</span>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="配色テーマを切り替え">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="btn-text-label" id="theme-toggle-label">ダーク</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="モバイル目次">
+    <div class="toc-heading">章目次</div>
+    <ul class="toc-list">
+      <li><a class="toc-link" href="#overview"><span class="toc-num">00</span> 3大市場の構造比較と時間軸</a></li>
+      <li><a class="toc-link" href="#pbr-guide"><span class="toc-num">01</span> PBR・財務指標の完全ガイド</a></li>
+      <li><a class="toc-link" href="#stocks"><span class="toc-num">02</span> 株式トレード手法</a></li>
+      <li><a class="toc-link" href="#fx"><span class="toc-num">03</span> FXトレード手法と時間帯</a></li>
+      <li><a class="toc-link" href="#crypto"><span class="toc-num">04</span> 仮想通貨トレードと指標</a></li>
+      <li><a class="toc-link" href="#technical"><span class="toc-num">05</span> 共通テクニカル分析図鑑</a></li>
+      <li><a class="toc-link" href="#risk"><span class="toc-num">06</span> 資金管理とトレード心理</a></li>
+      <li><a class="toc-link" href="#lab"><span class="toc-num">07</span> 実践計算＆シミュレーター</a></li>
+      <li><a class="toc-link" href="#quiz"><span class="toc-num">08</span> 実力チェッククイズ（15問）</a></li>
+      <li><a class="toc-link" href="#glossary"><span class="toc-num">09</span> 用語クイック辞書</a></li>
+    </ul>
+  </nav>
+
+  <!-- Editorial Hero Section -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-kicker">MARKET PLAYBOOK &amp; VALUATION GUIDE</div>
+        <h1>株・FX・仮想通貨のトレード手法と、PBRの本質を読み解く</h1>
+        <p class="hero-lead">
+          「PBR1倍割れは本当に割安なのか？」「株・FX・仮想通貨で通用する手法と致命的な罠の違いは何か？」――
+          市場ごとの構造差、<strong>PBR = PER × ROE</strong> の財務メカニズム、王道チャート読解、生き残るための資金管理までを図解と計算シミュレーターで体系化しました。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#pbr-guide" class="btn btn-primary">PBRの見方から読む</a>
+          <a href="#lab" class="btn btn-secondary">PBR診断・ロット計算機を使う</a>
+          <a href="#quiz" class="btn btn-secondary">15問クイズに挑戦</a>
+        </div>
+
+        <div class="hero-index-strip">
+          <div>
+            <span class="hero-metric-val">18手法</span>
+            <span class="hero-metric-lbl">株・FX・仮想通貨の厳選戦略</span>
+          </div>
+          <div>
+            <span class="hero-metric-val">14図解 + 3ツール</span>
+            <span class="hero-metric-lbl">PBR診断・ロット・モンテカルロ</span>
+          </div>
+          <div>
+            <span class="hero-metric-val">15問クイズ</span>
+            <span class="hero-metric-lbl">財務・相場・資金管理の実力測定</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-art-frame">
+          <img src="./assets/hero-editorial.jpg" alt="株式・為替・デジタル資産とローソク足の均衡を描くエディトリアル図版" width="1344" height="768" loading="eager" />
+        </div>
+        <div class="hero-caption">
+          <span>Fig 00. 価値評価（ファンダメンタルズ）と需給（テクニカル）の均衡</span>
+          <span class="mono">EQUITIES / FX / CRYPTO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Content Shell -->
+  <div class="page-shell">
+    <!-- Left Sticky Table of Contents -->
+    <aside class="toc-sidebar" aria-label="章ナビゲーション">
+      <div class="toc-heading">CONTENTS</div>
+      <ul class="toc-list">
+        <li><a class="toc-link active" href="#overview"><span class="toc-num">00</span> 3大市場比較・時間軸</a></li>
+        <li><a class="toc-link" href="#pbr-guide"><span class="toc-num">01</span> PBRと財務指標の見方</a></li>
+        <li><a class="toc-link" href="#stocks"><span class="toc-num">02</span> 株式トレード手法</a></li>
+        <li><a class="toc-link" href="#fx"><span class="toc-num">03</span> FXトレード手法</a></li>
+        <li><a class="toc-link" href="#crypto"><span class="toc-num">04</span> 仮想通貨トレード手法</a></li>
+        <li><a class="toc-link" href="#technical"><span class="toc-num">05</span> 共通テクニカル図鑑</a></li>
+        <li><a class="toc-link" href="#risk"><span class="toc-num">06</span> 資金管理と心理の罠</a></li>
+        <li><a class="toc-link" href="#lab"><span class="toc-num">07</span> 実践シミュレーター</a></li>
+        <li><a class="toc-link" href="#quiz"><span class="toc-num">08</span> 実力チェッククイズ</a></li>
+        <li><a class="toc-link" href="#glossary"><span class="toc-num">09</span> 用語クイック辞書</a></li>
+      </ul>
+
+      <div class="toc-note">
+        <strong>学習のすすめ方</strong>
+        まず第0章で3市場のルール差を押さえ、第1章でPBR＝PER×ROEを動かして体感した上で、第6章の資金管理と第7章の計算機を実戦設計に活用してください。
+      </div>
+    </aside>
+
+    <!-- Primary Editorial Column -->
+    <main class="content-column">
+
+      <!-- ====================================================================
+           CHAPTER 00: OVERVIEW & MARKET COMPARISON
+           ==================================================================== -->
+      <section class="chapter" id="overview">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">CHAPTER 00 — MARKET ARCHITECTURE</span>
+          <h2>株・FX・仮想通貨の3大市場 構造比較と時間軸</h2>
+          <p class="chapter-intro">
+            同じ「ローソク足チャート」を使っていても、株式・FX・仮想通貨では<strong>参加者の顔ぶれ・価格が動く原動力・長期的な期待値の構造・日本の税制</strong>が根本から異なります。ある市場で勝てる手法をそのまま別市場へ持ち込むと機能しないことが多いため、まず土俵のルールを正確に比較しましょう。
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>比較軸</th>
+                <th><span class="tag tag-stock">株式（Equities）</span></th>
+                <th><span class="tag tag-fx">FX（外国為替）</span></th>
+                <th><span class="tag tag-crypto">仮想通貨（Crypto）</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>期待値の構造</strong></td>
+                <td><strong>プラスサム</strong>（企業利益の成長・配当・インフレが長期リターンの源泉）</td>
+                <td><strong>ゼロサム</strong>（2国通貨の相対交換。スプレッド分だけ短期はマイナスサム）</td>
+                <td><strong>高ボラ新興資産</strong>（採用拡大・流動性・希少性ストーリーに依存し明暗が極端）</td>
+              </tr>
+              <tr>
+                <td><strong>取引時間</strong></td>
+                <td>平日日中（東証 9:00〜15:30 / 米国株 夜間）。休場中のニュースで<strong>窓開け</strong>が発生</td>
+                <td>平日24時間（月曜早朝〜土曜早朝）。東京・ロンドン・NYのセッションで値動きが変化</td>
+                <td><strong>365日24時間</strong>（土日祝日も休みなく取引。週末の薄商い急変に注意）</td>
+              </tr>
+              <tr>
+                <td><strong>主な価格変動要因</strong></td>
+                <td>決算・業績成長・PBR/PER等の評価修正・金利・自社株買い・セクター需給</td>
+                <td>各国中央銀行の金利差（FRB・日銀・ECB）・インフレ指標・雇用統計・貿易実需</td>
+                <td>米金融流動性・現物ETF資金フロー・半減期サイクル・規制ニュース・先物清算連鎖</td>
+              </tr>
+              <tr>
+                <td><strong>ボラティリティ</strong></td>
+                <td>中（大型株は年率15〜25%、小型成長株は高変動）</td>
+                <td>低〜中（単体値幅は小さいがレバレッジにより実質変動が大きくなる）</td>
+                <td><strong>極めて高い</strong>（1日で±5〜15%動くことも珍しくない）</td>
+              </tr>
+              <tr>
+                <td><strong>国内レバレッジ上限</strong></td>
+                <td>信用取引で最大<strong>約3.3倍</strong>（現物は1倍）</td>
+                <td>国内口座で最大<strong>25倍</strong>（実戦は実効1〜5倍以内が定石）</td>
+                <td>国内暗号資産交換業者のレバレッジ取引は最大<strong>2倍</strong></td>
+              </tr>
+              <tr>
+                <td><strong>日本の税制（原則）</strong></td>
+                <td><strong>申告分離課税 20.315%</strong>（損益通算・3年間繰越控除・NISA非課税枠あり）</td>
+                <td><strong>申告分離課税 20.315%</strong>（先物等との損益通算・3年間繰越控除あり）</td>
+                <td>原則 <strong>雑所得（総合課税・最大約55%）</strong>。株・FXと損益通算不可※最新法改正要確認</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="sub-heading">
+          <span>時間軸（トレードスタイル）別の特徴と適性</span>
+          <span class="sub-heading-note">自分の生活リズムに合う時間軸を選ぶのが継続の第一歩</span>
+        </h3>
+
+        <div class="tab-bar" id="timeframe-tabs" role="tablist" aria-label="時間軸スタイル切替">
+          <button type="button" class="tab-btn active" data-filter="all">すべて比較</button>
+          <button type="button" class="tab-btn" data-filter="scalping">スキャルピング</button>
+          <button type="button" class="tab-btn" data-filter="day">デイトレード</button>
+          <button type="button" class="tab-btn" data-filter="swing">スイング</button>
+          <button type="button" class="tab-btn" data-filter="position">ポジション・長期</button>
+        </div>
+
+        <div class="card-grid-2" id="timeframe-cards"></div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 01: PBR & FUNDAMENTAL ANALYSIS COMPLETE GUIDE
+           ==================================================================== -->
+      <section class="chapter" id="pbr-guide">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow market-stock">CHAPTER 01 — VALUATION &amp; FUNDAMENTALS</span>
+          <h2>PBRの見方とファンダメンタルズ指標の完全ガイド</h2>
+          <p class="chapter-intro">
+            株式投資の入門書では「PBR 1倍未満＝割安」と一言で片付けられがちですが、実戦では<strong>PBRの低さだけを見て買うと何年も株価が上がらない「バリュートラップ（割安の罠）」</strong>に陥ります。貸借対照表の意味から <strong>PBR = PER × ROE</strong> の本質分解、業種差、チェックリストまで徹底的に押さえましょう。
+          </p>
+        </div>
+
+        <!-- Formula Banner -->
+        <div class="formula-banner">
+          <div class="formula-banner-label">CORE VALUATION IDENTITY</div>
+          <div class="formula-eq">
+            <span>PBR（株価純資産倍率）＝</span>
+            <code>株価 ÷ BPS</code>
+            <span>＝</span>
+            <code>時価総額 ÷ 純資産</code>
+          </div>
+          <p class="formula-desc">
+            BPS（Book-value Per Share）は「1株当たり純資産」。仮に今日会社を解散し、保有資産をすべて帳簿価格で売却して負債を全額返済したときに株主へ戻ってくる理論上の取り分（解散価値）を指します。PBR 1.0倍は「時価総額 ＝ 純資産」となる水準です。
+          </p>
+        </div>
+
+        <!-- Diagram 1: Balance Sheet vs Market Cap -->
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-title">図解 1-1：貸借対照表（B/S）の純資産と時価総額・PBRの関係</span>
+            <span class="diagram-sub">なぜ「解散価値1.0倍」が基準線になるのか</span>
+          </div>
+          <div class="diagram-svg-wrap" id="bs-pbr-diagram"></div>
+        </div>
+
+        <!-- Most Important Equation: PBR = PER x ROE Interactive Explorer -->
+        <h3 class="sub-heading">
+          <span>最重要公式：PBR = PER × ROE で「低PBRの正体」を見抜く</span>
+          <span class="sub-heading-note">スライダーを動かして構造を体感</span>
+        </h3>
+
+        <p>
+          PBRは単独で決まるわけではなく、数式上かならず <strong>PBR ＝ PER（市場の期待倍率）× ROE（株主資本の稼ぐ力）</strong> に分解されます。つまり、同じ「PBR 0.8倍」であっても、<strong>「ROEが4%と低すぎるためにPER 20倍でもPBR 0.8倍になっている企業」</strong>と、<strong>「ROE 10%と優秀なのにPER 8倍と放置されてPBR 0.8倍になっている企業」</strong>では、投資価値がまったく異なります。
+        </p>
+
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-title">インタラクティブ図解 1-2：PBR = PER × ROE 関係マップ</span>
+            <span class="diagram-sub">赤破線が PBR 1.0倍ライン・黄縦線が ROE 8%（資本コスト目安）</span>
+          </div>
+          <div class="pbr-explorer">
+            <div>
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <label for="explorer-roe">ROE（自己資本利益率）</label>
+                  <span class="slider-val" id="explorer-roe-val">8.0%</span>
+                </div>
+                <input type="range" id="explorer-roe" min="1" max="25" step="0.5" value="8" />
+                <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-tertiary);margin-top:3px;">
+                  <span>1%（低効率）</span>
+                  <span>8%（東証目安）</span>
+                  <span>25%（超高効率）</span>
+                </div>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <label for="explorer-per">PER（株価収益率）</label>
+                  <span class="slider-val" id="explorer-per-val">12.0倍</span>
+                </div>
+                <input type="range" id="explorer-per" min="4" max="40" step="0.5" value="12" />
+                <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:var(--text-tertiary);margin-top:3px;">
+                  <span>4倍（極低評価）</span>
+                  <span>15倍（標準）</span>
+                  <span>40倍（高成長期待）</span>
+                </div>
+              </div>
+
+              <div class="pbr-result-readout">
+                <div style="font-size:0.75rem;color:var(--text-tertiary);font-family:var(--font-mono);">CALCULATED VALUATION</div>
+                <div class="pbr-big-num" id="explorer-pbr-num">PBR 0.96倍</div>
+                <div class="pbr-quadrant-badge" id="explorer-quadrant-badge"></div>
+                <p class="pbr-quadrant-text" id="explorer-quadrant-text"></p>
+              </div>
+            </div>
+
+            <div class="diagram-svg-wrap" id="pbr-matrix-svg"></div>
+          </div>
+        </div>
+
+        <!-- 5 Value Trap Warnings -->
+        <h3 class="sub-heading">
+          <span>「PBR1倍割れ＝割安」の落とし穴：バリュートラップ5つの見分け方</span>
+          <span class="sub-heading-note">安物買いの銭失いを防ぐ実戦視点</span>
+        </h3>
+
+        <ol class="numbered-list">
+          <li class="numbered-item">
+            <span class="num-circle">01</span>
+            <div>
+              <h4>純資産の「中身（換金性）」が劣化している</h4>
+              <p>帳簿上の純資産が大きくても、実態が老朽化した地方工場・売れ残り在庫・買収時の過大な「のれん」であれば、実際に解散しても簿価どおりに現金化できません。現金・預金・有価証券など流動性の高い資産がどれだけ占めているかを確認します。</p>
+            </div>
+          </li>
+          <li class="numbered-item">
+            <span class="num-circle">02</span>
+            <div>
+              <h4>ROEが株主資本コスト（8%前後）を長期的に下回っている</h4>
+              <p>投資家が株式に求める期待リターン（資本コスト）を下回る収益力しか生めない企業は、純資産を内部留保しても価値が増えず、市場から継続的にディスカウント（PBR1倍未満）されます。</p>
+            </div>
+          </li>
+          <li class="numbered-item">
+            <span class="num-circle">03</span>
+            <div>
+              <h4>赤字継続で分母のBPS（純資産）が毎年削られている</h4>
+              <p>構造不況で赤字が続くと純資産が減り、株価が下がらなくてもPBRは勝手に上昇します。「業績赤字の低PBR」は割安ではなく、市場が将来の純資産毀損を先読みして織り込んでいる状態です。</p>
+            </div>
+          </li>
+          <li class="numbered-item">
+            <span class="num-circle">04</span>
+            <div>
+              <h4>業種構造の違いを無視して絶対値で比較している</h4>
+              <p>銀行や鉄鋼のように巨額の資本を要する業種はPBR 0.6〜1.1倍が通常レンジである一方、SaaSやブランド企業はPBR 3〜10倍が普通です。必ず「同業他社平均」および「その企業の過去5年PBRレンジ」と比較します。</p>
+            </div>
+          </li>
+          <li class="numbered-item">
+            <span class="num-circle">05</span>
+            <div>
+              <h4>資本効率を改善する意思・カタリスト（材料）がない</h4>
+              <p>東証が「資本コストや株価を意識した経営」を要請して以降、自社株買い・DOE（株主資本配当率）導入・政策保有株売却に踏み切る企業はPBR1倍超えへ再評価されやすい一方、無策な企業は放置され続けます。</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- Paired Fundamental Metrics -->
+        <h3 class="sub-heading">
+          <span>PBRと必ずセットで読むべき6つの財務指標</span>
+          <span class="sub-heading-note">単一指標ではなく立体的に企業を診断する</span>
+        </h3>
+
+        <div class="card-grid-3">
+          <article class="strategy-card">
+            <h3>PER（株価収益率）</h3>
+            <div class="strategy-meta"><span class="tag tag-stock mono">株価 ÷ EPS</span></div>
+            <p class="strategy-summary">利益の何年分で株価を回収できるか。日本株平均は14〜16倍前後。<strong>注意：</strong>海運・鉄鋼などシクリカル株は好況天井で利益が急膨張し「見かけの超低PER（3〜5倍）」になりやすく、逆に不況底で高PERに見えます。</p>
+          </article>
+
+          <article class="strategy-card">
+            <h3>ROEのデュポン分解</h3>
+            <div class="strategy-meta"><span class="tag tag-stock mono">利益率 × 回転率 × レバ</span></div>
+            <p class="strategy-summary">ROEは「売上高純利益率 × 総資産回転率 × 財務レバレッジ」に分解できます。借金を増やして財務レバレッジだけでROEを高く見せている企業ではなく、<strong>高い利益率</strong>に裏打ちされた高ROE企業を選びます。</p>
+          </article>
+
+          <article class="strategy-card">
+            <h3>ネットキャッシュ比率</h3>
+            <div class="strategy-meta"><span class="tag tag-stock">実質手元現金</span></div>
+            <p class="strategy-summary">「（流動資産＋投資有価証券×0.7−総負債）÷ 時価総額」で計算する実践指標。比率が1.0に近い（または超える）企業は、実質的に「タダ同然で事業ごと買える」超割安状態（ネットネット株）の有力候補となります。</p>
+          </article>
+
+          <article class="strategy-card">
+            <h3>配当利回り・配当性向・DOE</h3>
+            <div class="strategy-meta"><span class="tag tag-stock">株主還元</span></div>
+            <p class="strategy-summary">利回りの高さだけでなく<strong>配当性向（利益のうち配当に回す割合）</strong>が無理のない30〜50%圏かを確認。近年は業績のブレで減配しにくい<strong>DOE（株主資本配当率＝純資産に対する配当率）</strong>採用企業が高く評価されます。</p>
+          </article>
+
+          <article class="strategy-card">
+            <h3>営業CF ＆ FCF</h3>
+            <div class="strategy-meta"><span class="tag tag-stock">キャッシュ創出力</span></div>
+            <p class="strategy-summary">会計上の利益は調整できても現金は嘘をつきません。本業の現金収入である<strong>営業キャッシュフロー</strong>が黒字で、設備投資を差し引いた<strong>フリーキャッシュフロー（FCF）</strong>がプラスの企業は増配・自社株買い余力が豊富です。</p>
+          </article>
+
+          <article class="strategy-card">
+            <h3>自己資本比率 ＆ EV/EBITDA</h3>
+            <div class="strategy-meta"><span class="tag tag-stock">財務耐性・買収価値</span></div>
+            <p class="strategy-summary">製造業・ITでは自己資本比率40%以上が健全目安（金融・不動産は業態上低め）。さらに負債と現金を加味した企業価値（EV）を稼ぐ力（EBITDA）で割る<strong>EV/EBITDA倍率</strong>は、M&amp;AやTOBの割安判定に多用されます。</p>
+          </article>
+        </div>
+
+        <!-- Sector PBR Table -->
+        <h3 class="sub-heading">
+          <span>日本株・業種別 PBR / PER / ROE の水準目安</span>
+          <span class="sub-heading-note">業種のビジネスモデルが適正PBRレンジを決める</span>
+        </h3>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>業種カテゴリ</th>
+                <th>PBR 目安</th>
+                <th>PER 目安</th>
+                <th>ROE 目安</th>
+                <th>水準が決まる構造的背景とチェック視点</th>
+              </tr>
+            </thead>
+            <tbody id="sector-pbr-tbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Interactive 7-Point PBR Checklist -->
+        <h3 class="sub-heading">
+          <span>実践ツール：PBR1倍割れ銘柄 7項目チェックリスト</span>
+          <span class="sub-heading-note">該当する項目にチェックして質を判定</span>
+        </h3>
+
+        <div class="surface-panel">
+          <div class="checklist-wrap" id="pbr-checklist"></div>
+          <div class="checklist-score-bar">
+            <div>
+              <strong class="mono" id="pbr-checklist-score" style="color:var(--accent-primary);margin-right:10px;">0 / 7 項目該当</strong>
+              <span id="pbr-checklist-verdict"></span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="pbr-checklist-reset" style="padding:7px 14px;font-size:0.8rem;">リセット</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 02: STOCK TRADING STRATEGIES
+           ==================================================================== -->
+      <section class="chapter" id="stocks">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow market-stock">CHAPTER 02 — EQUITIES PLAYBOOK</span>
+          <h2>株式トレードの主要6手法</h2>
+          <p class="chapter-intro">
+            株式市場の最大の武器は<strong>「個別企業の業績成長・株主還元・決算サプライズ」という明確なファンダメンタルズの根拠</strong>が存在する点です。時間軸と得意分野に応じて以下の6つの型を使い分け、地合い（市場全体のトレンド）に合わせてポジション比率を調整します。
+          </p>
+        </div>
+
+        <div class="card-grid-2" id="stock-strategies-grid"></div>
+
+        <div class="callout caution">
+          <div class="callout-title">株式トレード固有の注意点：信用取引・信用倍率・決算ギャップ</div>
+          <p>
+            <strong>1. 信用倍率（買い残÷売り残）：</strong> 信用買い残が日々の出来高に対して極端に積み上がっている銘柄は、6ヶ月期日の強制決済や戻り売りが上値を抑えやすく「好材料でも上がらない」典型要因になります。<br />
+            <strong>2. 追証（おいしょう）リスク：</strong> 信用取引（最大約3.3倍）でストップ安連発や急落に巻き込まれると、元本以上の損失を負うリスクがあります。初心者はまず現物取引と明確な損切り基準の徹底から始めるのが鉄則です。<br />
+            <strong>3. 決算跨ぎ：</strong> 決算発表直後はストップ高・ストップ安で逆指値が機能しないギャップリスクがあるため、明確な根拠と許容損失計算なしにフルポジションで決算を跨ぐのは厳禁です。
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 03: FX TRADING STRATEGIES
+           ==================================================================== -->
+      <section class="chapter" id="fx">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow market-fx">CHAPTER 03 — FOREIGN EXCHANGE PLAYBOOK</span>
+          <h2>FX（外国為替）のトレード手法と時間帯特性</h2>
+          <p class="chapter-intro">
+            1日の取引高が数兆ドル規模にのぼるFX市場は世界最大の流動性を持ち、<strong>「各国の金融政策（金利差）」が大きなトレンドを作り、「東京・ロンドン・NYの市場時間帯」が日中の値動きパターンを作る</strong>という明確なリズムがあります。相場の約7割はレンジと言われるため、トレンド戦略とレンジ戦略の切り替えが鍵です。
+          </p>
+        </div>
+
+        <!-- Diagram: 24-Hour Global FX Sessions -->
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-title">図解 3-1：FX 24時間マーケットセッションとボラティリティ曲線（日本時間）</span>
+            <span class="diagram-sub">夏時間・冬時間で欧米の開始時刻は1時間前後します</span>
+          </div>
+          <div class="diagram-svg-wrap" id="fx-session-diagram"></div>
+        </div>
+
+        <div class="card-grid-2" id="fx-strategies-grid"></div>
+
+        <h3 class="sub-heading">
+          <span>主要通貨ペアの特性比較</span>
+          <span class="sub-heading-note">自分の手法に合うペアを1〜2種類に絞って検証する</span>
+        </h3>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>通貨ペア</th>
+                <th>値動き（ボラ）</th>
+                <th>スプレッド</th>
+                <th>値動きのクセと主な変動材料</th>
+              </tr>
+            </thead>
+            <tbody id="fx-pairs-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="callout bear">
+          <div class="callout-title">FXで退場する3大パターン：過剰レバレッジ・指標飛び乗り・週末ギャップ</div>
+          <p>
+            国内FXは最大25倍のレバレッジが使えますが、<strong>25倍フルレバレッジではわずか4%逆行しただけで資金が全損</strong>します。プロほど実効レバレッジを1〜5倍に抑え、損切り幅（pips）から逆算してロットを決めます。また、米雇用統計やCPI発表の瞬間はスプレッドが通常の5〜20倍に急拡大し、逆指値も大きく滑るため、初動の乱高下には手を出さないのが無難です。
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 04: CRYPTOCURRENCY TRADING STRATEGIES
+           ==================================================================== -->
+      <section class="chapter" id="crypto">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow market-crypto">CHAPTER 04 — DIGITAL ASSETS PLAYBOOK</span>
+          <h2>仮想通貨（暗号資産）のトレード手法と固有指標</h2>
+          <p class="chapter-intro">
+            仮想通貨市場は365日24時間止まらず、<strong>株式やFXの3〜5倍にも達する圧倒的なボラティリティ</strong>を持ちます。従来のチャート分析に加えて、ブロックチェーン上の公開データ（オンチェーン）や無期限先物の<strong>ファンディングレート（FR）・建玉（OI）</strong>といった固有の需給指標を読み解くことで、過熱や暴落の予兆を捉えやすくなります。
+          </p>
+        </div>
+
+        <!-- Diagram: Crypto Capital Rotation -->
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-title">図解 4-1：仮想通貨市場の資金循環サイクルとフェーズ別戦略</span>
+            <span class="diagram-sub">過熱フェーズの「出口流動性」にならないための全体地図</span>
+          </div>
+          <div class="diagram-svg-wrap" id="crypto-cycle-diagram"></div>
+        </div>
+
+        <div class="card-grid-2" id="crypto-strategies-grid"></div>
+
+        <div class="callout caution">
+          <div class="callout-title">仮想通貨トレード特有の3大リスク（清算連鎖・セキュリティ・日本の税制）</div>
+          <p>
+            <strong>1. 清算カスケード（ロスカット連鎖）：</strong> 無期限先物に高レバレッジが溜まると、数分で-15%以上の急落（フラッシュクラッシュ）が起きることがあります。基本は現物ベース・低レバレッジが鉄則です。<br />
+            <strong>2. カウンターパーティ＆セキュリティリスク：</strong> 取引所破綻・フィッシング詐欺・偽トークン（ラグプル）のリスクが存在します。二段階認証（認証アプリ）、長期保管用のハードウェアウォレット活用、金融庁登録業者の確認が不可欠です。<br />
+            <strong>3. 日本の税制の注意点：</strong> 現行原則では個人の暗号資産売買益は<strong>雑所得（総合課税）</strong>であり、BTCからETHへの交換やDeFi利回り獲得時点でも課税所得が発生します。年をまたいだ暴落で「税金だけ払えない」事態を防ぐため、利益確定時点で納税用日本円を確保し、最新の税制改正情報を確認してください。
+          </p>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 05: COMMON TECHNICAL ANALYSIS GALLERY
+           ==================================================================== -->
+      <section class="chapter" id="technical">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow accent-bronze">CHAPTER 05 — TECHNICAL ANALYSIS ATLAS</span>
+          <h2>全市場共通 テクニカル分析・チャート読解図鑑</h2>
+          <p class="chapter-intro">
+            テクニカル分析は「未来を予言する魔法」ではなく、<strong>「多くの市場参加者が意識して注文を置いている価格帯（損切り・利確が溜まる場所）を可視化し、優位性の高い損小利大ポイントを選ぶ技術」</strong>です。インジケーターを大量に表示するほど判断が鈍るため、まずはダウ理論＋水平線＋厳選した1〜2指標に絞りましょう。
+          </p>
+        </div>
+
+        <div class="surface-panel">
+          <h3 style="font-size:1.08rem;margin-bottom:10px;">すべての土台：ダウ理論の「環境認識」3ステップ</h3>
+          <p style="margin-bottom:8px;font-size:0.9rem;">
+            <strong>① トレンド定義：</strong> 高値・安値が連続して切り上がっていれば「上昇トレンド」、切り下がっていれば「下降トレンド」、どちらでもなければ「レンジ」。<br />
+            <strong>② 転換点（押し安値・戻り高値）：</strong> 上昇トレンドは「最高値を作った起点の押し安値」を明確に下抜けるまで継続とみなします。途中の小さな下落に惑わされないための基準線です。<br />
+            <strong>③ 出来高による確認：</strong> 株式・仮想通貨では、ブレイクアウト時に<strong>出来高の急増</strong>を伴っているかが本物とダマシを分ける最有力フィルターになります。
+          </p>
+        </div>
+
+        <div class="tab-bar" id="tech-tabs" role="tablist" aria-label="テクニカル図鑑カテゴリ切替">
+          <button type="button" class="tab-btn active" data-cat="all">すべて（10種）</button>
+          <button type="button" class="tab-btn" data-cat="price-action">ローソク足</button>
+          <button type="button" class="tab-btn" data-cat="chart-pattern">チャートパターン</button>
+          <button type="button" class="tab-btn" data-cat="indicator">主要インジケーター</button>
+        </div>
+
+        <div class="pattern-grid" id="tech-pattern-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 06: RISK MANAGEMENT & TRADING PSYCHOLOGY
+           ==================================================================== -->
+      <section class="chapter" id="risk">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">CHAPTER 06 — CAPITAL PRESERVATION &amp; PSYCHOLOGY</span>
+          <h2>資金管理・リスク設計とトレード心理の罠</h2>
+          <p class="chapter-intro">
+            市場で退場する人の大半は「手法を知らなかった」からではなく、<strong>「たった1〜2回の無計画な大損（損切り拒否・過剰ロット）」で再起不能になった</strong>ことが原因です。どんなに優れたエントリー手法も、資金管理が崩れれば必ず破産します。
+          </p>
+        </div>
+
+        <!-- Core Risk Formulas -->
+        <div class="formula-banner">
+          <div class="formula-banner-label">MATHEMATICS OF SURVIVAL</div>
+          <div class="formula-eq">
+            <span>ポジション量 ＝</span>
+            <code>（総資金 × 許容リスク%）÷ 損切り幅</code>
+          </div>
+          <p class="formula-desc">
+            これがプロの標準である<strong>「2%ルール（保守的には1%）」</strong>の計算式です。損切り幅が広い銘柄やボラティリティの高い仮想通貨では、自動的にロット数を小さく調整するため、どの市場でも1回の失敗ダメージを総資金の1〜2%以内に一定化できます。
+          </p>
+        </div>
+
+        <!-- Drawdown Asymmetry Visual -->
+        <h3 class="sub-heading">
+          <span>なぜ大損が致命傷なのか：ドローダウンの非対称性</span>
+          <span class="sub-heading-note">失うほど回復のハードルは指数関数的に跳ね上がる</span>
+        </h3>
+
+        <div class="surface-panel">
+          <div class="dd-bars">
+            <div class="dd-row">
+              <span class="mono"><strong>-10% 損失</strong></span>
+              <div class="dd-track"><div class="dd-fill mild" style="width:11%;"></div></div>
+              <span class="mono" style="text-align:right;">回復に <strong>+11.1%</strong></span>
+            </div>
+            <div class="dd-row">
+              <span class="mono"><strong>-20% 損失</strong></span>
+              <div class="dd-track"><div class="dd-fill mild" style="width:20%;"></div></div>
+              <span class="mono" style="text-align:right;">回復に <strong>+25.0%</strong></span>
+            </div>
+            <div class="dd-row">
+              <span class="mono"><strong>-30% 損失</strong></span>
+              <div class="dd-track"><div class="dd-fill warn" style="width:32%;"></div></div>
+              <span class="mono" style="text-align:right;">回復に <strong>+42.9%</strong></span>
+            </div>
+            <div class="dd-row">
+              <span class="mono"><strong>-50% 損失</strong></span>
+              <div class="dd-track"><div class="dd-fill" style="width:60%;"></div></div>
+              <span class="mono" style="text-align:right;color:var(--bear);">回復に <strong>+100.0%</strong></span>
+            </div>
+            <div class="dd-row">
+              <span class="mono"><strong>-80% 損失</strong></span>
+              <div class="dd-track"><div class="dd-fill" style="width:100%;"></div></div>
+              <span class="mono" style="text-align:right;color:var(--bear);">回復に <strong>+400.0%</strong></span>
+            </div>
+          </div>
+          <p style="margin:8px 0 0;font-size:0.85rem;">
+            資金を半分（-50%）失うと、元に戻すには資金を<strong>2倍（+100%）</strong>にしなければなりません。攻撃力（利回り）を追求する前に、まず「最大ドローダウンを20%以内に抑える防御設計」を完成させることが最優先です。
+          </p>
+        </div>
+
+        <!-- RR vs Breakeven Win Rate Chart -->
+        <div class="diagram-box">
+          <div class="diagram-header">
+            <span class="diagram-title">図解 6-1：リスクリワード比（RR）と損益分岐勝率のカーブ</span>
+            <span class="diagram-sub">公式：必要勝率 ＝ 1 ÷ (1 ＋ RR比)</span>
+          </div>
+          <div class="diagram-svg-wrap" id="rr-breakeven-diagram"></div>
+        </div>
+
+        <!-- Cognitive Biases -->
+        <h3 class="sub-heading">
+          <span>トレード心理の6大バイアスと「仕組みによる対策」</span>
+          <span class="sub-heading-note">根性ではなく事前ルールと注文方法で感情を遮断する</span>
+        </h3>
+
+        <div class="card-grid-2" id="biases-grid"></div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 07: INTERACTIVE PRACTICAL LAB (3 CALCULATORS)
+           ==================================================================== -->
+      <section class="chapter" id="lab">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow accent-bronze">CHAPTER 07 — PRACTICAL LAB</span>
+          <h2>実践インタラクティブ計算・診断ツール集</h2>
+          <p class="chapter-intro">
+            学んだ理論を手元の銘柄やトレード計画にすぐ当てはめられる3つのツールです。数値を変えるだけでPBR・PER・ROEの自動診断、市場別の適正ロット算出、そして期待値トレードの現実のブレ幅（モンテカルロ試算）を確認できます。
+          </p>
+        </div>
+
+        <div class="tab-bar" id="lab-tabs" role="tablist" aria-label="計算ツール切替">
+          <button type="button" class="tab-btn active" data-tool="pbr-sim">① 株式 PBR・指標診断</button>
+          <button type="button" class="tab-btn" data-tool="position">② ロット・リスク計算機</button>
+          <button type="button" class="tab-btn" data-tool="montecarlo">③ 期待値・資産曲線シミュレーター</button>
+        </div>
+
+        <!-- TOOL 1: Stock Fundamental & PBR Diagnosis -->
+        <div class="tool-panel lab-pane" id="pane-pbr-sim">
+          <div style="margin-bottom:14px;">
+            <strong style="font-size:0.86rem;display:block;margin-bottom:8px;">代表モデルをワンクリック読込：</strong>
+            <div class="preset-strip">
+              <button type="button" class="preset-btn" data-preset="value">優良バリュー製造業</button>
+              <button type="button" class="preset-btn" data-preset="trap">バリュートラップ要注意型</button>
+              <button type="button" class="preset-btn" data-preset="saas">高成長 SaaS 型</button>
+              <button type="button" class="preset-btn" data-preset="bank">メガバンク・高配当型</button>
+            </div>
+          </div>
+
+          <div class="tool-grid">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="sim-price">現在株価（円）</label>
+                <input type="number" id="sim-price" value="1800" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="sim-bps">BPS：1株当たり純資産（円）</label>
+                <input type="number" id="sim-bps" value="2200" min="1" step="10" />
+              </div>
+              <div class="field">
+                <label for="sim-eps">EPS：1株当たり純利益（円）</label>
+                <input type="number" id="sim-eps" value="200" step="5" />
+              </div>
+              <div class="field">
+                <label for="sim-div">年間1株配当金（円）</label>
+                <input type="number" id="sim-div" value="70" min="0" step="1" />
+              </div>
+              <div class="field">
+                <label for="sim-equity">自己資本比率（%・任意）</label>
+                <input type="number" id="sim-equity" value="62" min="0" max="100" step="1" />
+              </div>
+            </div>
+
+            <div>
+              <div class="result-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label">PBR（株価純資産倍率）</span>
+                  <span class="kpi-val" id="sim-out-pbr">—</span>
+                  <span class="kpi-sub" id="sim-out-pbr-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">PER（株価収益率）</span>
+                  <span class="kpi-val" id="sim-out-per">—</span>
+                  <span class="kpi-sub" id="sim-out-per-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">ROE（自己資本利益率）</span>
+                  <span class="kpi-val" id="sim-out-roe">—</span>
+                  <span class="kpi-sub" id="sim-out-roe-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">配当利回り</span>
+                  <span class="kpi-val" id="sim-out-div">—</span>
+                  <span class="kpi-sub" id="sim-out-div-sub"></span>
+                </div>
+              </div>
+
+              <div class="diagnosis-box">
+                <h4>バリュエーション構造診断</h4>
+                <ul id="sim-diagnosis-list"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 2: Position Sizing & Risk Calculator -->
+        <div class="tool-panel lab-pane" id="pane-position" hidden>
+          <div class="tool-grid">
+            <div class="form-grid">
+              <div class="field full">
+                <label for="pos-mode">対象市場モード</label>
+                <select id="pos-mode">
+                  <option value="stock">日本株（100株単元 / 単元未満株）</option>
+                  <option value="fx">FX（通貨ペア・pips換算）</option>
+                  <option value="crypto">仮想通貨（小数数量・建玉比率）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pos-capital">総運用資金（円）</label>
+                <input type="number" id="pos-capital" value="1000000" min="10000" step="50000" />
+              </div>
+              <div class="field">
+                <label for="pos-risk">1回の許容リスク（%）</label>
+                <input type="number" id="pos-risk" value="1.5" min="0.1" max="20" step="0.1" />
+              </div>
+              <div class="field full" id="pos-fx-extra" hidden>
+                <label for="pos-fx-pipval">FX 通貨ペア種別（1pip定義）</label>
+                <select id="pos-fx-pipval">
+                  <option value="0.01">クロス円（USD/JPY 等：1pip = 0.01円）</option>
+                  <option value="0.0001">ドルストレート（EUR/USD 等：1pip = 0.0001・150円換算目安）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pos-entry" id="pos-entry-lbl">エントリー株価（円）</label>
+                <input type="number" id="pos-entry" value="2000" step="any" />
+              </div>
+              <div class="field">
+                <label for="pos-stop" id="pos-stop-lbl">損切り株価（円）</label>
+                <input type="number" id="pos-stop" value="1880" step="any" />
+              </div>
+              <div class="field full">
+                <label for="pos-target" id="pos-target-lbl">利確目標株価（円）</label>
+                <input type="number" id="pos-target" value="2300" step="any" />
+              </div>
+            </div>
+
+            <div>
+              <div class="result-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label">推奨ポジションサイズ</span>
+                  <span class="kpi-val bull" id="pos-out-size">—</span>
+                  <span class="kpi-sub" id="pos-out-size-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">最大許容損失額</span>
+                  <span class="kpi-val bear" id="pos-out-loss">—</span>
+                  <span class="kpi-sub" id="pos-out-loss-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">リスクリワード比（RR）</span>
+                  <span class="kpi-val" id="pos-out-rr">—</span>
+                  <span class="kpi-sub" id="pos-out-rr-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">利確到達時の想定利益</span>
+                  <span class="kpi-val bull" id="pos-out-profit">—</span>
+                  <span class="kpi-sub" id="pos-out-profit-sub"></span>
+                </div>
+              </div>
+
+              <div class="diagnosis-box">
+                <h4>連敗ドローダウン耐性チェック</h4>
+                <ul id="pos-dd-summary"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOOL 3: Expectancy & Monte Carlo Equity Simulator -->
+        <div class="tool-panel lab-pane" id="pane-montecarlo" hidden>
+          <div class="tool-grid">
+            <div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="mc-winrate">手法の勝率（%）</label>
+                  <input type="number" id="mc-winrate" value="45" min="5" max="95" step="1" />
+                </div>
+                <div class="field">
+                  <label for="mc-rr">リスクリワード比（1 : X）</label>
+                  <input type="number" id="mc-rr" value="1.8" min="0.2" max="10" step="0.1" />
+                </div>
+                <div class="field">
+                  <label for="mc-risk">1トレードリスク（%）</label>
+                  <input type="number" id="mc-risk" value="1.5" min="0.2" max="15" step="0.1" />
+                </div>
+                <div class="field">
+                  <label for="mc-trades">試行トレード回数</label>
+                  <select id="mc-trades">
+                    <option value="50">50回</option>
+                    <option value="100" selected>100回</option>
+                    <option value="200">200回</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:16px;">
+                <button type="button" class="btn btn-primary" id="mc-rerun-btn" style="width:100%;">24通りの乱数シナリオを再生成</button>
+              </div>
+              <p style="font-size:0.82rem;margin-top:12px;">
+                同じ「期待値プラスの手法」でも、連敗のタイミング次第で資産曲線は大きくばらつきます。1回リスクを <code>1.5%</code> と <code>5.0%</code> に変えて最大ドローダウンの劇的な違いを体感してみてください。
+              </p>
+            </div>
+
+            <div>
+              <div class="result-grid">
+                <div class="kpi-box">
+                  <span class="kpi-label">理論期待値（1回あたり）</span>
+                  <span class="kpi-val" id="mc-out-exp">—</span>
+                  <span class="kpi-sub" id="mc-out-exp-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">理論プロフィットファクター</span>
+                  <span class="kpi-val" id="mc-out-pf">—</span>
+                  <span class="kpi-sub" id="mc-out-pf-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">最終資産の中央値</span>
+                  <span class="kpi-val" id="mc-out-median">—</span>
+                  <span class="kpi-sub" id="mc-out-median-sub"></span>
+                </div>
+                <div class="kpi-box">
+                  <span class="kpi-label">平均最大ドローダウン</span>
+                  <span class="kpi-val bear" id="mc-out-dd">—</span>
+                  <span class="kpi-sub" id="mc-out-dd-sub"></span>
+                </div>
+              </div>
+
+              <div class="mc-canvas-wrap">
+                <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-tertiary);margin-bottom:6px;">
+                  <span>24試行の資産曲線（太線＝中央値・点線＝元本100%）</span>
+                  <span class="mono">MONTE CARLO</span>
+                </div>
+                <canvas id="mc-canvas" aria-label="期待値モンテカルロ資産曲線グラフ"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 08: INTERACTIVE 15-QUESTION QUIZ
+           ==================================================================== -->
+      <section class="chapter" id="quiz">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">CHAPTER 08 — KNOWLEDGE CHECK</span>
+          <h2>実力チェック 4択クイズ（全15問）</h2>
+          <p class="chapter-intro">
+            PBR＝PER×ROEの理解、バリュートラップの見抜き方、株・FX・仮想通貨の固有ルール、テクニカルの罠、資金管理の数学まで、実戦で本当に問われる15問を厳選しました。
+          </p>
+        </div>
+
+        <div class="tab-bar" id="quiz-cat-tabs" role="tablist" aria-label="クイズ出題分野フィルタ">
+          <button type="button" class="tab-btn active" data-qcat="all">全分野（15問）</button>
+          <button type="button" class="tab-btn" data-qcat="pbr">PBR・財務指標</button>
+          <button type="button" class="tab-btn" data-qcat="markets">株・FX・仮想通貨</button>
+          <button type="button" class="tab-btn" data-qcat="tech-risk">テクニカル・資金管理</button>
+        </div>
+
+        <div class="quiz-box" id="quiz-stage"></div>
+      </section>
+
+      <!-- ====================================================================
+           CHAPTER 09: QUICK GLOSSARY
+           ==================================================================== -->
+      <section class="chapter" id="glossary">
+        <div class="chapter-header">
+          <span class="chapter-eyebrow">CHAPTER 09 — GLOSSARY</span>
+          <h2>重要トレード・財務指標 クイック辞書</h2>
+          <p class="chapter-intro">
+            本サイトで登場する重要用語24語を1行解説と該当章リンク付きで整理しています。キーワードで即座に絞り込めます。
+          </p>
+        </div>
+
+        <div class="field" style="max-width:420px;">
+          <label for="glossary-filter" class="sr-only">用語を絞り込む</label>
+          <input type="search" id="glossary-filter" placeholder="用語を検索（例：PBR、VWAP、仲値、FR、ダイバージェンス）" />
+        </div>
+
+        <div class="glossary-grid" id="glossary-grid"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer & Important Financial Disclaimer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <strong>免責事項（重要）</strong>
+        本サイト「Trade Atlas」に掲載されている記事・図解・計算シミュレーター・クイズの内容は、株式・FX・暗号資産（仮想通貨）に関する一般的な教育および情報提供を目的としたものであり、特定の金融商品の売買推奨や投資助言を行うものではありません。金融市場には元本割れおよび元本を超える損失（信用取引・レバレッジ取引等）のリスクが伴います。また、税制・取引ルールは改正される場合があります。最終的な投資判断および税務処理は、必ず最新の公式情報・証券会社・税理士等の専門家にご確認のうえ、ご自身の責任において行ってください。
+      </div>
+      <div class="footer-meta">
+        <div style="font-family:var(--font-serif);font-weight:700;font-size:1rem;color:var(--text-primary);">Trade Atlas</div>
+        <div>株・FX・仮想通貨 トレード手法＆PBR実践ガイド</div>
+        <div class="footer-links">
+          <a href="#top">トップへ戻る</a>
+          <a href="#lab">計算シミュレーター</a>
+          <a href="https://github.com/PG-Darksan/trade-guide" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Command Modal -->
+  <div class="modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="search-modal">
+      <div class="search-input-bar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <label for="global-search-input" id="search-modal-title" class="sr-only">サイト内を検索</label>
+        <input type="text" id="global-search-input" placeholder="手法・指標・用語を検索（例：PBR、ロンドン、ファンディングレート、2%ルール）" autocomplete="off" />
+        <button type="button" class="icon-btn" id="search-close-btn" style="height:28px;padding:0 8px;font-size:0.75rem;">ESC</button>
+      </div>
+      <div class="search-results" id="global-search-results"></div>
+    </div>
+  </div>
+
+  <!-- Back to Top -->
+  <button type="button" class="back-top" id="back-to-top" aria-label="ページの先頭へ戻る">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script src="./data.js"></script>
+  <script src="./charts.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
