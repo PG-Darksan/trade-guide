@@ -281,19 +281,19 @@
       let desc = "";
       if (pbr < 1.0 && roe < 8) {
         badge = "低ROE・解散価値割れゾーン（バリュートラップ警戒）";
-        desc = "資本効率（ROE）が株主資本コストの目安8%を下回っているため、市場から純資産以下で割り引かれています。増配・自社株買い・事業構造改革などのカタリストがあるかが投資判断の鍵です。";
+        desc = "ROEが株主資本コストの目安8%を下回り、市場から純資産以下に割り引かれている。増配・自社株買い・事業構造改革などのカタリストの有無が投資判断の鍵";
       } else if (pbr < 1.0 && roe >= 8) {
         badge = "高ROE × PBR1倍割れ（有力バリュー候補）";
-        desc = "資本効率は合格圏（8%以上）なのにPERが低く放置されており、結果としてPBR1倍未満になっている歪みゾーンです。業績一時要因や市場の見落としがないか精査する価値が高い領域です。";
+        desc = "ROEは合格圏（8%以上）なのにPERが低く放置され、PBR1倍未満になっている歪みゾーン。業績の一時要因や市場の見落としがないか精査する価値が高い";
       } else if (roe >= 12 && per >= 18) {
         badge = "高成長・高収益プレミアム型";
-        desc = "高いROEと市場からの強い成長期待（高PER）が掛け合わさり高PBRになっています。PBRの絶対値だけで割高と決めつけず、成長率の持続性と競争優位性（経済的な堀）を評価します。";
+        desc = "高いROEと強い成長期待（高PER）が掛け合わさって高PBRになっている。PBRの絶対値だけで割高と決めつけず、成長率の持続性と競争優位性（経済的な堀）を評価する";
       } else if (roe < 8 && per >= 18) {
         badge = "業績ボトム・回復期待先行ゾーン";
-        desc = "足元の利益（ROE）は低いものの、将来の業績V字回復を織り込んでPERが高くなっている状態です。シクリカル株の不況底か、期待先行の割高かの見極めが必要です。";
+        desc = "足元の利益（ROE）は低いが、将来の業績V字回復を織り込んでPERが高い状態。シクリカル株の不況底か、期待先行の割高かの見極めが必要";
       } else {
         badge = "バランス優良・適正バリュエーション圏";
-        desc = "資本効率（ROE）と市場評価（PER）のバランスが取れ、PBR1倍超えを維持している健全ゾーンです。中長期的なEPS成長と株主還元の継続性がリターンの源泉になります。";
+        desc = "ROEと市場評価（PER）のバランスが取れ、PBR1倍超えを維持している健全ゾーン。中長期的なEPS成長と株主還元の継続性がリターンの源泉";
       }
 
       $("#explorer-quadrant-badge").textContent = badge;
@@ -337,10 +337,10 @@
       });
       if (scoreEl) scoreEl.textContent = `${count} / ${checks.length} 項目該当`;
       if (verdictEl) {
-        if (count === 0) verdictEl.textContent = "気になる低PBR銘柄を当てはめてチェックしてみてください。";
-        else if (count <= 2) verdictEl.textContent = "バリュートラップ警戒度が高め。安さだけで飛びつかず資産の質と収益源を再確認しましょう。";
-        else if (count <= 4) verdictEl.textContent = "改善途上または標準的。カタリスト（増配・自社株買い・業績転換）の有無が決め手になります。";
-        else verdictEl.textContent = "質の高いバリュー候補。あとはエントリー時期・分散比率・撤退基準を設計する段階です。";
+        if (count === 0) verdictEl.textContent = "気になる低PBR銘柄を当てはめてチェック";
+        else if (count <= 2) verdictEl.textContent = "バリュートラップ警戒度が高め。安さだけで飛びつかず資産の質と収益源を再確認";
+        else if (count <= 4) verdictEl.textContent = "改善途上または標準的。カタリスト（増配・自社株買い・業績転換）の有無が決め手";
+        else verdictEl.textContent = "質の高いバリュー候補。あとはエントリー時期・分散比率・撤退基準を設計する段階";
       }
     };
 
@@ -468,22 +468,22 @@
         notes.push(`恒等式検算：PER ${Number.isFinite(per) ? fmtNum(per, 1) : "—"}倍 × ROE ${fmtNum(roe, 1)}% ＝ PBR ${fmtNum(pbr, 2)}倍`);
       }
       if (pbr < 1.0 && roe < 6) {
-        notes.push("【バリュートラップ注意】PBRは1倍割れですがROEが6%未満と低く、低評価には収益構造上の理由がある可能性が高いです。キャッシュ残高と資本改善計画（自社株買い・増配）を確認してください。");
+        notes.push("【バリュートラップ注意】PBRは1倍割れだがROEが6%未満と低く、低評価に収益構造上の理由がある可能性が高い。キャッシュ残高と資本改善計画（自社株買い・増配）を確認する。");
       } else if (pbr < 1.0 && roe >= 8) {
-        notes.push("【優良割安シグナル】ROEが8%以上あるにもかかわらずPBR1倍未満に置かれています。シクリカル要因の一時好業績でないか過去5年の利益推移を確認すると精度が上がります。");
+        notes.push("【優良割安シグナル】ROEが8%以上あるのにPBR1倍未満に置かれている。シクリカル要因の一時的な好業績でないか、過去5年の利益推移を確認すると精度が上がる。");
       } else if (pbr >= 3.0) {
-        notes.push("【高PBR評価】純資産の3倍以上の評価です。高いROEと売上・EPS成長が続く限り正当化されますが、成長鈍化時はPER縮小による株価調整が大きくなりやすい点に注意してください。");
+        notes.push("【高PBR評価】純資産の3倍以上の評価。高いROEと売上・EPS成長が続く限り正当化されるが、成長鈍化時はPER縮小による株価調整が大きくなりやすい。");
       } else {
-        notes.push("【標準評価帯】PBR1〜3倍の標準的な評価レンジです。今後のリターンは主に「EPS成長率＋配当利回り」に連動しやすくなります。");
+        notes.push("【標準評価帯】PBR1〜3倍の標準的な評価レンジ。今後のリターンは主に「EPS成長率＋配当利回り」に連動する。");
       }
 
       if (Number.isFinite(payout) && payout > 80) {
-        notes.push(`【タコ足配当警戒】配当性向が${fmtNum(payout, 0)}%と高水準です。業績減益時の減配リスクがないか、フリーキャッシュフローを確認しましょう。`);
+        notes.push(`【タコ足配当警戒】配当性向が${fmtNum(payout, 0)}%と高水準。減益時の減配リスクがないか、フリーキャッシュフローを確認する。`);
       }
       if (equity > 0 && equity < 20) {
-        notes.push(`【自己資本比率 ${equity}%】銀行・金融業以外で自己資本比率が20%未満の場合は有利子負債の重さと金利上昇耐性を必ず点検してください。`);
+        notes.push(`【自己資本比率 ${equity}%】銀行・金融業以外で20%未満の場合は、有利子負債の重さと金利上昇への耐性を点検する。`);
       } else if (equity >= 50) {
-        notes.push(`【財務健全性】自己資本比率${equity}%は高水準で倒産耐性が高い一方、現金を貯め込みすぎてROEを押し下げていないかも確認ポイントです。`);
+        notes.push(`【財務健全性】自己資本比率${equity}%は高水準で倒産耐性が高い。一方、現金を貯め込みすぎてROEを押し下げていないかも確認する。`);
       }
 
       $("#sim-diagnosis-list").innerHTML = notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("");
@@ -565,11 +565,11 @@
       rrEl.className = `kpi-val ${rr >= 2 ? "bull" : rr < 1 ? "bear" : ""}`;
       $("#pos-out-rr-sub").textContent = Number.isFinite(breakEvenWr)
         ? `損益分岐勝率：${fmtNum(breakEvenWr, 1)}%`
-        : "エントリー・損切り・利確の向きを揃えてください";
+        : "エントリー・損切り・利確の向きを揃える";
 
       if (!Number.isFinite(capital) || riskDist <= 0) {
         $("#pos-out-size").textContent = "—";
-        $("#pos-out-size-sub").textContent = "エントリーと損切り価格を異なる値にしてください";
+        $("#pos-out-size-sub").textContent = "エントリーと損切り価格を異なる値にする";
         $("#pos-out-profit").textContent = "—";
         $("#pos-out-profit-sub").textContent = "";
         return;
@@ -609,7 +609,7 @@
       // Drawdown resilience summary
       const rem5 = capital * Math.pow(1 - riskPct / 100, 5);
       const rem10 = capital * Math.pow(1 - riskPct / 100, 10);
-      const warn = riskPct > 3 ? "警告：1回リスク3%超は連敗時の資金減少が急激です。1〜2%以内を推奨します。" : "健全なリスク設計です。連敗しても退場せず期待値収束まで耐えられます。";
+      const warn = riskPct > 3 ? "警告：1回リスク3%超は連敗時の資金減少が急激。1〜2%以内を推奨" : "健全なリスク設計。連敗しても退場せず期待値収束まで耐えられる";
       $("#pos-dd-summary").innerHTML = `
         <li>5連敗した場合の残高：<strong>${fmtYen(rem5)}</strong>（元本比 ${fmtNum((rem5 / capital) * 100, 1)}%）</li>
         <li>10連敗した場合の残高：<strong>${fmtYen(rem10)}</strong>（元本比 ${fmtNum((rem10 / capital) * 100, 1)}%）</li>
@@ -684,9 +684,9 @@
     function renderQuestion() {
       if (idx >= currentList.length) {
         const pct = Math.round((score / currentList.length) * 100);
-        let msg = "基礎から実践まで幅広く押さえられています！";
-        if (pct < 50) msg = "まずはPBRの恒等式と資金管理の章から復習してみましょう。";
-        else if (pct < 80) msg = "良い理解度です！間違えた分野の図解を読み直すと定着します。";
+        let msg = "基礎から実践まで幅広く習得";
+        if (pct < 50) msg = "PBRの恒等式と資金管理の章から復習";
+        else if (pct < 80) msg = "理解度は良好。間違えた分野の図解を読み直すと定着する";
 
         qArea.innerHTML = `
           <div style="text-align:center;padding:18px 8px;">
